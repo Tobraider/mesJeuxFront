@@ -1,0 +1,116 @@
+.login{
+    display: flex;
+    margin: 0px;
+    overflow-x: hidden;
+    text-align: center;
+    justify-content: center;
+
+    .form{
+        margin-left: auto;
+        margin-right: auto;
+        position: absolute;
+        z-index: 1;
+        h1{
+            color: #FFFFFF;
+            font-family: "Oxygen";
+            @media (min-width: 595px){
+                font-size: 48px;
+            }
+            @media (max-width: 594px){
+                font-size: 40px;
+            }
+        }
+
+        form{
+            @media (min-width: 595px){
+                width: 484px;
+            }
+            @media (max-width: 594px){
+                width: 300px;
+            }
+            margin-bottom: 10px;
+            display: block;
+        }
+        input{
+            @media (min-width: 595px){
+                height: 60px;
+                font-size: 30px;
+            }
+            @media (max-width: 594px){
+                height: 45px;
+                font-size: 23px;
+            }
+            width: 100%;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: "Oxygen";
+            background-color: #00000000;
+            border-width: 2px;
+            border-color: #CCCCCC;
+            color: #CCCCCC
+        }
+        .green{
+            border-color: rgb(44, 177, 3);
+        }
+        .red{
+            border-color: rgb(177, 3, 3);
+        }
+        button{
+            @media (min-width: 595px){
+                width: 270px;
+                height: 70px;
+                font-size: 35px;
+            }
+            @media (max-width: 594px){
+                width: 200px;
+                height: 56px;
+                font-size: 28px;
+            }
+            cursor: pointer;
+            background-color: rgba(#D9D9D9, 0.21);
+            border-color: #CCCCCC;
+            color: #FFFFFF;
+            font-family: "Oxygen";
+            text-align: center;
+            align-items: center;
+
+        }
+        a, p{
+            @media (min-width: 595px){
+                font-size: 25px;
+            }
+            @media (max-width: 594px){
+                font-size: 20px;
+            }
+            margin-top: 30px;
+            color: #CCCCCC;
+            font-family: "Oxygen";
+        }
+        .redtext{
+            color:rgb(177, 3, 3)
+        }
+    }
+
+    img{
+        @media (min-width:1280px) {
+            max-width: 100%;
+        }
+        @media (max-width:1279px) {
+            width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        filter: blur(1px);
+    }
+
+    .divImg{
+        opacity: 0;
+    }
+
+    .hidden{
+        display: none;
+    }
+
+
+
+}
