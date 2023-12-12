@@ -3,10 +3,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from "gsap";
 import { useStore } from "@nanostores/react";
 import userStored, {setConnect} from "../../assets/scripts/store/user";
+import Fond from "../atoms/fond.jsx";
 
 const Login = () =>{
 
-    const refFond = useRef()
+    // const refFond = useRef()
 
     // const [data, setData] = useState({username: "", password: ""})
     const user = useStore(userStored)
@@ -15,17 +16,17 @@ const Login = () =>{
     const [error,setError] = useState("")
     const [submit, setSubmit] = useState(false)
 
-    function bougeImage(){
-        const fond = refFond.current;
-        fond.style.marginTop = `${window.innerHeight - fond.offsetHeight + 5}px`
-    }
+    // function bougeImage(){
+    //     const fond = refFond.current;
+    //     fond.style.marginTop = `${window.innerHeight - fond.offsetHeight + 5}px`
+    // }
 
-    useEffect(() => {
-        bougeImage();
-        window.onresize = bougeImage
-        gsap.fromTo(".divImg",{opacity:0},{opacity:1,duration:10})
-        // console.log(data["username"]!=="")
-    },[])
+    // useEffect(() => {
+    //     bougeImage();
+    //     window.onresize = bougeImage
+    //     gsap.fromTo(".divImg",{opacity:0},{opacity:1,duration:10})
+    //     // console.log(data["username"]!=="")
+    // },[])
 
     const connexion = (e) => {
         setSubmit(true)
@@ -83,9 +84,10 @@ const Login = () =>{
             <p className={`${submit ? "info" : "hidden"}`}>Connexion...</p>
             <a href="signup">Creer un compte</a>
         </div>
-        <div className="divImg">
+        <Fond anime={true} />
+        {/* <div className="divImg">
             <img ref={refFond} src="/img/fond_connection.jpg" alt="" />
-        </div>
+        </div> */}
     </div>
 
 }

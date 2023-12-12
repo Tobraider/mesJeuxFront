@@ -1,0 +1,24 @@
+---
+export const prerender = false;
+const params = Astro.params;
+import "../../assets/styles/pages/salon.scss"
+import IsConnect from "../../_components/atoms/isConnect.jsx";
+import Salon from "../../_components/sections/salon.jsx"
+import { ViewTransitions } from 'astro:transitions';
+---
+<html lang="fr" translate="no">
+	<head>
+		<style lang="scss" />
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Mes jeux</title>
+		<ViewTransitions />
+	</head>
+	<body>
+		<!-- <h1>{params.id}</h1> -->
+		<IsConnect client:visible />
+		<Salon id={params.id} client:visible/>
+    </body>
+</html>

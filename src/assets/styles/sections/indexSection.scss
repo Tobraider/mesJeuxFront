@@ -1,0 +1,175 @@
+.index{
+    display: flex;
+    margin: 0px;
+    overflow-x: hidden;
+    text-align: center;
+    justify-content: center;
+
+    .modal{
+        display: none;
+        background-color: black;
+        margin-left: auto;
+        margin-right: auto;
+        position: absolute;
+        z-index: 2;
+        border: 1px solid;
+        border-color: #CCCCCC;
+        @media (min-width: 595px){
+            height: 300px;
+            width: 590px;
+            margin-top: 100px;
+        }
+        @media (max-width: 594px) and (min-width: 405px){
+            height: 200px;
+            width: 400px;
+            margin-top: 65px;
+        }
+        @media (max-width: 404px){
+            width: 95%;
+            margin-top: 65px;
+        }
+
+        p{
+            @media (min-width: 595px){
+                font-size: 30px;
+                margin-top: 30px;
+            }
+            @media (max-width: 594px){
+                font-size: 20px;
+                margin-top: 20px;
+            }
+            color: #CCCCCC;
+            font-family: "Oxygen";
+        }
+
+        input{
+            @media (min-width: 595px){
+                width: 60%;
+                height: 40px;
+                margin-bottom: 20px;
+                font-size: 20px;
+            }
+            @media (max-width: 594px){
+                width: 240px;
+                height: 28px;
+                margin-bottom: 13px;
+                font-size: 13px;
+            }
+            background-color: #CCCCCC;
+            font-family: "Oxygen";
+            text-align: center;
+        }
+
+        button{
+            @media (min-width: 595px){
+                margin-top: 10px;
+                width: 200px;
+                height: 40px;
+                font-size: 25px;
+            }
+            @media (max-width: 594px){
+                margin-top: 6px;
+                width: 130px;
+                height: 28px;
+                font-size: 17px;
+            }
+            cursor: pointer;
+            background-color: rgba(#D9D9D9, 0.21);
+            border-color: #CCCCCC;
+            color: #FFFFFF;
+            font-family: "Oxygen";
+            text-align: center;
+            align-items: center;
+
+        }
+    }
+
+    .composent{
+        // filter: blur(3px);
+        margin-left: auto;
+        margin-right: auto;
+        position: absolute;
+        z-index: 1;
+
+        h1, h2{
+            color: #FFFFFF;
+            font-family: "Oxygen";
+            @media (min-width: 595px){
+                font-size: 48px;
+            }
+            @media (max-width: 594px){
+                font-size: 40px;
+            }
+        }
+
+        .buttons{
+            display: block;
+        }
+
+        button{
+            @media (min-width: 595px){
+                width: 270px;
+                height: 70px;
+            }
+            @media (max-width: 594px){
+                width: 200px;
+                height: 56px;
+            }
+            cursor: pointer;
+            background-color: rgba(#D9D9D9, 0.21);
+            border-color: #CCCCCC;
+            color: #FFFFFF;
+            font-family: "Oxygen";
+            text-align: center;
+            align-items: center;
+
+        }
+
+        .buttonUn{
+            @media (min-width: 595px){
+                width: 270px;
+                height: 70px;
+                font-size: 33px;
+            }
+            @media (max-width: 594px){
+                width: 200px;
+                height: 56px;
+                font-size: 24px;
+            }
+        }
+
+        .buttonDeux{
+            @media (min-width: 595px){
+                font-size: 35px;
+            }
+            @media (max-width: 594px){
+                font-size: 24px;
+            }
+        }
+
+        .buttonTrois{
+            @media (min-width: 595px){
+                font-size: 35px;
+            }
+            @media (max-width: 594px){
+                font-size: 28px;
+            }
+        }
+    }
+
+    img{
+        @media (min-width:1280px) {
+            max-width: 100%;
+        }
+        @media (max-width:1279px) {
+            width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        filter: blur(1px);
+    }
+
+    .hidden{
+        display: none;
+    }
+}

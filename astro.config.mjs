@@ -4,5 +4,15 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react()]
+
+  output: 'hybrid',
+
+  integrations: [react()],
+
+  page: {
+    '/salon/:id': {
+      content: './src/pages/salon/[id].astro',
+    }
+  },
+
 });

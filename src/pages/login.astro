@@ -1,6 +1,7 @@
 ---
 import "../assets/styles/pages/login.scss"
 import Login from "../_components/sections/login.jsx"
+import { ViewTransitions } from 'astro:transitions';
 ---
 <html lang="fr" translate="no">
 	<head>
@@ -10,6 +11,7 @@ import Login from "../_components/sections/login.jsx"
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Mes jeux</title>
+		<ViewTransitions />
 	</head>
 	<body>
 		<Login client:visible/>

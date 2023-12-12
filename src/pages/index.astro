@@ -1,5 +1,8 @@
 ---
+import "../assets/styles/pages/index.scss"
 import IsConnect from "../_components/atoms/isConnect.jsx";
+import IndexSection from "../_components/sections/indexSection.jsx";
+import { ViewTransitions } from 'astro:transitions';
 ---
 
 <html lang="fr" translate="no">
@@ -10,9 +13,10 @@ import IsConnect from "../_components/atoms/isConnect.jsx";
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Mes jeux</title>
+		<ViewTransitions />
 	</head>
 	<body>
 		<IsConnect client:visible />
-		<h1>Ma bibliotheque de jeu</h1>
+		<IndexSection client:visible />
 	</body>
 </html>
