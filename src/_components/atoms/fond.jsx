@@ -8,13 +8,39 @@ const Fond = ({anime}) => {
     const divRef = useRef()
 
     function bougeImage(){
-        const fond = refFond.current;
-        fond.style.marginTop = `${window.innerHeight - fond.offsetHeight + 5}px`
+        console.log("je passe aussi ici")
+        const div = divRef.current;
+        if (document.body.offsetHeight > window.innerHeight){
+            // fond.style.top = `${window.innerHeight - fond.offsetHeight + 5}px`
+            console.log("je passe la pd")
+            console.log(div.offsetHeight)
+            div.style.position = "sticky"
+            div.style.marginTop = `-${div.offsetHeight}px`
+            // div.style.marginTop = "-724px"
+            // div.style.bottom = "0px"
+        }else{
+            div.style.position = "absolute"
+            // console.log()
+            // div.style.top = `${window.innerHeight - div.offsetHeight}px`
+            // console.log("je passe la")
+            // console.log(`-${window.innerHeight - document.body.offsetHeight}`)
+            // div.style.marginTop = `${window.innerHeight - document.body.offsetHeight}px`
+            // if (window.innerHeight - document.body.offsetHeight > 0){
+            //     console.log("je passe la enfaite")
+            //     console.log(window.innerHeight)
+            //     console.log(document.body.offsetHeight)
+            //     div.style.marginTop = `${div.style.marginTop + window.innerHeight - document.body.offsetHeight}px`
+            // }
+        }
+        if (window.innerHeight < 1279){
+            const fond = refFond.current
+            fond.style.marginLeft = `-${fond.clientWidth/2 - window.innerWidth/2}px`
+        }
     }
 
     useEffect(() => {
         bougeImage();
-        window.onresize = bougeImage
+        window.addEventListener('resize',bougeImage)
         if (anime){
             gsap.fromTo(".divImg",{opacity:0},{opacity:1,duration:10})
         }else{

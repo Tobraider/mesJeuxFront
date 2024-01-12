@@ -1,5 +1,13 @@
 .divImg{
+    // overflow: hidden;
     opacity: 0;
+    // position: sticky;
+    // top: 0px;
+    // bottom: 0px;
+    position: sticky;
+    bottom: 0px;
+    margin-left: auto;
+    margin-right: auto;
 
     img{
         @media (min-width:1280px) {

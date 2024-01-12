@@ -3,7 +3,8 @@ export const prerender = false;
 const params = Astro.params;
 import "../../assets/styles/pages/salon.scss"
 import IsConnect from "../../_components/atoms/isConnect.jsx";
-import Salon from "../../_components/sections/salon.jsx"
+import Salon from "../../_components/sections/salon.jsx";
+import Fond from "../../_components/atoms/fond.jsx";
 import { ViewTransitions } from 'astro:transitions';
 ---
 <html lang="fr" translate="no">
@@ -18,7 +19,8 @@ import { ViewTransitions } from 'astro:transitions';
 	</head>
 	<body>
 		<!-- <h1>{params.id}</h1> -->
-		<IsConnect client:visible />
-		<Salon id={params.id} client:visible/>
+		<IsConnect client:load />
+		<Salon id={params.id} client:load/>
+		<Fond anime={false} client:load>
     </body>
 </html>

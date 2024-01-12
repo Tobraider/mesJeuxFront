@@ -53,8 +53,10 @@ const Login = () =>{
             if (response.ok){
                 setError("")
                 return response.json()
-            }else if (response.status === 400){
-                setError(response.error)
+            }else if (response.status === 403){
+                setError("Identifiant ou MDP incorrect")
+                setSubmit(false)
+                return ""
             }
             setError("Error")
             setSubmit(false)
@@ -62,7 +64,7 @@ const Login = () =>{
         })
         .then((data)=>{
             console.log("AHAHAHA")
-            if (error===""){
+            if (data!=""){
                 console.log("ENCORE")
                 console.log(data)
                 setConnect(data)

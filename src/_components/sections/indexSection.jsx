@@ -12,7 +12,8 @@ const IndexSection = () => {
 
     const user = useStore(userStored)
 
-    const [stompClient, setStompClient] = useState()
+    // const [stompClient, setStompClient] = useState()
+    const [salonId, setSalonId] = useState()
 
     function rejoindreModal(e){
         e.preventDefault();
@@ -26,6 +27,7 @@ const IndexSection = () => {
 
     function rejoindre(e){
         e.preventDefault();
+        window.location.href ="/salon/"+salonId
     }
 
     function retour(e){
@@ -48,6 +50,7 @@ const IndexSection = () => {
         })
         .catch((error)=>{
             // setError("Serveur injoinglable")
+            console.log(error)
             setDisconnect()
             window.location.href ="/login"
         })
@@ -57,6 +60,8 @@ const IndexSection = () => {
                 // setError("")
                 return response.json()
             }else if (response.status === 403){
+                console.log("je suis dans l'erreur")
+                console.log(user)
                 setDisconnect()
                 window.location.href ="/login"
                 // setError(response.error)
@@ -77,7 +82,7 @@ const IndexSection = () => {
         <div ref={refModal} className="modal">
             <p>Entrer le code</p>
             <div>
-                <input type="text" placeholder="code de salon"/>
+                <input type="text" placeholder="code de salon" onChange={(e) => {setSalonId(e.target.value)}}/>
             </div>
             <div>
                 <button onClick={rejoindre}>Rejoindre</button>
@@ -95,7 +100,7 @@ const IndexSection = () => {
                 <button className="buttonTrois">Mes stats</button>
             </div>
         </div>
-        <Fond anime={false} />
+        {/* <Fond anime={false} /> */}
         {/* <div className="divImg">
             <img ref={refFond} src="/img/fond_connection.jpg" alt="" />
         </div> */}

@@ -1,3 +1,4 @@
+import "../../assets/styles/atoms/isConnect.scss";
 import { useEffect } from "react";
 import { useStore } from "@nanostores/react";
 import userStored, {restaured, isConnected, setDisconnect} from "../../assets/scripts/store/user";
@@ -31,8 +32,13 @@ const IsConnect = () =>{
         window.location.href ="/login"
     }
 
-    return <div>
+    const acceuil = () => {
+        window.location.href = "/"
+    }
+
+    return <div className="isConnect">
         <button onClick={logout}>logout</button>
+        <button onClick={acceuil}>acceuil</button>
     </div>
 }
 export default IsConnect

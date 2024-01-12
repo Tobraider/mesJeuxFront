@@ -1,0 +1,27 @@
+.choixJoueur{
+    position: relative;
+    background-color: #AAAAAA;
+    height: 43px;
+    border-radius: 24px;
+
+    label{
+        z-index: 4;
+        position: absolute;
+        right: 11px;
+    }
+
+    select{
+        border: solid #555555 1px;
+        color: #202020;
+        background-color: transparent;
+        -moz-appearance:none; 
+        -webkit-appearance:none;
+        appearance:none;
+        font-size: 16px;
+        width: 100%;
+        padding: 12px 24px;
+        border-radius: 24px;
+        position: relative;
+        z-index: 5;
+    }
+}
