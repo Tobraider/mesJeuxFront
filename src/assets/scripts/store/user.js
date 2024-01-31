@@ -37,6 +37,12 @@ export const setConnect = (data) => {
     console.log(localStorage.getItem("userMyGamme"))
 }
 
+export const setToken = (token) => {
+    userStored.setKey("token", token)
+    const userLocal = JSON.stringify(userStored.value);
+    localStorage.setItem("userMyGamme", userLocal)
+}
+
 
 export const setDisconnect = () => {
     localStorage.removeItem("userMyGamme")

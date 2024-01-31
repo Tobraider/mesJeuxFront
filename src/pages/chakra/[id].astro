@@ -1,0 +1,26 @@
+---
+export const prerender = false;
+const params = Astro.params;
+import "../../assets/styles/pages/chakra.scss"
+import IsConnect from "../../_components/atoms/isConnect.jsx";
+import Chakra from "../../_components/sections/chakra.jsx"
+import Fond from "../../_components/atoms/fond.jsx";
+import { ViewTransitions } from 'astro:transitions';
+---
+
+<html lang="fr" translate="no">
+	<head>
+		<style lang="scss" />
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Mes jeux</title>
+		<ViewTransitions />
+	</head>
+	<body>
+		<IsConnect client:load />
+		<Chakra id={params.id} client:load/>
+		<Fond anime={false} client:load>
+    </body>
+</html>

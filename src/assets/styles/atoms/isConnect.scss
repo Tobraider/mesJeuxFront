@@ -1,13 +1,19 @@
 .isConnect{
-    button{
-        color: #FFFFFF;
-        font-family: "Oxygen";
-        text-align: center;
-        align-items: center;
-        background-color: rgba(#000000, 0);
-        border-color: rgba(#000000, 0);
-        font-size: 15px;
-        cursor: pointer;
-        margin-right: 10px;
+    height: 23px;
+
+    .button{
+        position: absolute;
+        z-index: 1;
+        button{
+            color: #FFFFFF;
+            font-family: "Oxygen";
+            text-align: center;
+            align-items: center;
+            background-color: rgba(#000000, 0);
+            border-color: rgba(#000000, 0);
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
     }
 }

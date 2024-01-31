@@ -7,7 +7,7 @@ import ChoixChiffre from "../modules/choixChiffre.jsx";
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from "@nanostores/react";
 
-import userStored, {setDisconnect} from "../../assets/scripts/store/user.js";
+import userStored, {setDisconnect, setToken} from "../../assets/scripts/store/user.js";
 import salonStored, {setupSalon} from "../../assets/scripts/store/salon.js";
 
 import { connectWebSocket, sendMessage, subscibreChannel } from "../../assets/scripts/webSocket.js"
@@ -17,11 +17,10 @@ const Salon = ({id}) => {
     const user = useStore(userStored)
     const salon = useStore(salonStored)
 
-    // const [test]
-
     const [stompClient, setStompClient] = useState()
     const [chef, setChef] = useState(false)
     const [lance, setLance] = useState(false)
+    const [firstTime, setFirstTime] = useState(true)
 
     const salonRef = useRef()
     const componentRef = useRef()
@@ -73,7 +72,8 @@ const Salon = ({id}) => {
     }
 
     useEffect(()=>{
-        if (user.token){
+        if (user.token && firstTime){
+            setFirstTime(false);
             console.log(stompClient)
             const connexion = async () => {
                 try {
@@ -97,6 +97,23 @@ const Salon = ({id}) => {
             console.log("je passe la")
             subscibreChannel(stompClient, user.token, "/ws/games/salon/"+id, onReceive)
             sendMessage(stompClient, user.token, "/ws/games/salon/refresh", "test")
+            fetch(`http://localhost:8080/api/auth/tokenSalon`, {
+                method: 'POST', 
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                }, 
+                body: JSON.stringify({
+                    username: user.username,
+                    salonID: id
+                })
+            }).then(response => {
+                return response.json()
+            }).then((data) => {
+                console.log(data)
+                console.log(data["token"])
+                setToken(data["token"])
+            })
         }
         console.log(salon)
         changeTailleFond()

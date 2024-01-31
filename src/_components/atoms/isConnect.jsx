@@ -37,8 +37,10 @@ const IsConnect = () =>{
     }
 
     return <div className="isConnect">
-        <button onClick={logout}>logout</button>
-        <button onClick={acceuil}>acceuil</button>
+        <div className="button">
+            <button onClick={logout}>logout</button>
+            <button onClick={acceuil}>acceuil</button>
+        </div>
     </div>
 }
 export default IsConnect
