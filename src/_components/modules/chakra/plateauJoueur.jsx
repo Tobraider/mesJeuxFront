@@ -5,7 +5,7 @@ import PionNoir from "./pionNoir.jsx";
 
 import { useEffect, useRef, useState } from 'react';
 
-const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlacer, sendMessagePlateauJoueur}) => {
+const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlacer, sendMessagePlateauJoueur, fini}) => {
 
     const [peutRentrer, setPeutRentrer] = useState([false, false, false, false, false, false, false, false])
     const [isHovered, setIsHovered] = useState([false, false, false, false, false, false, false, false, false])
@@ -17,6 +17,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
     // const [action, setAction] = useState(null)
     const [pionChoisi, setPionChoisi] = useState([])
     const [peutLa, setPeutLa] = useState([[false, false, false],[false, false, false],[false, false, false],[false, false, false],[false, false, false],[false, false, false],[false, false, false],[false, false, false],[false]])
+    const [modale, setModale] = useState(false)
 
     function initPionsSelectionnable() {
         return [[[], [], []], [[], [], []], [[], [], []], [[], [], []], [[], [], []], [[], [], []], [[], [], []], [[], [], []]]
@@ -43,13 +44,16 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         }else{
             sens = -1
         }
+        console.log(sens)
+        console.log(j)
+        console.log(moi.plateauJoueur.champsLock.length)
         while (c != 1 && pasFait != pas){
             if (moi.plateauJoueur.champsLock.length == j){
                 c = 1
             }
             else{
                 if (!moi.plateauJoueur.champsLock[j]){
-                    pasFait += 1
+                    pasFait += sens
                 }
             }
             j += sens
@@ -57,17 +61,23 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         if (qui.length == 1){
             const result = []
             for (let i = 0; i < 3; i++){
+                console.log('je passe la '+i)
                 if (moi.plateauJoueur.champs[champ][i] != null){
+                    console.log("c'est bon ca")
                     let dejaJouer = false;
                     moi.pionJouerArriver.forEach(pion => {
                         if (champ == pion[0] && i == pion[1]){
+                            console.log("c'est bon ca et le aussi")
                             dejaJouer = true
                         }
                     });
                     if (!dejaJouer){
+                        console.log("c'est bon ca et le aussi parce que false")
+                        console.log(c)
                         if (c == 1 && moi.plateauJoueur.champs[champ][i] == 7){
                             result.push(8)
                         }else if (c != 1) {
+                            console.log(j)
                             result.push(j)
                         }
                     }
@@ -78,6 +88,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                     result.push(null)
                 }
             }
+            console.log(result)
             return result
         }else{
             if (c != 1){
@@ -269,18 +280,23 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         const monteDescend = moi.actionPossible.monteDescend
         if (moi.pionJouerDepart.length == 0){
             Object.keys(monteDescend.monteDescend).forEach((element) => {
-                result[element[1]][element[4]].push(returnChampVa([parseInt(element[1]),parseInt(element[4])], 1))
+                result[element[1]][element[4]].push(returnChampVa([parseInt(element[1]),parseInt(element[4])], -1))
             })
             Object.keys(monteDescend.descendMonte).forEach((element) => {
-                result[element[1]][element[4]].push(returnChampVa([parseInt(element[1]),parseInt(element[4])], -1))
+                result[element[1]][element[4]].push(returnChampVa([parseInt(element[1]),parseInt(element[4])], 1))
             })
             setPasFait(0)
         }else if (moi.pionJouerDepart.length == 1){
             if (monteDescend.monteDescend != null){
                 Object.keys(monteDescend.monteDescend).forEach((element) => {
+                    console.log(element)
+                    console.log(moi.pionJouerDepart)
                     if (moi.pionJouerDepart[0][0] == element[1] && moi.pionJouerDepart[0][1] == element[4]){
+                        console.log("je fais les test")
                         monteDescend.monteDescend[element].forEach((champ)=>{
-                            let resultChampVa = returnChampVa([champ], -1)
+                            console.log(champ)
+                            let resultChampVa = returnChampVa([champ], 1)
+                            console.log(resultChampVa)
                             for (let i = 0; i < 3; i++){
                                 if (resultChampVa[i] != null){
                                     result[champ][i].push(resultChampVa[i])
@@ -293,7 +309,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                 Object.keys(monteDescend.descendMonte).forEach((element) => {
                     if (moi.pionJouerDepart[0][0] == element[1] && moi.pionJouerDepart[0][1] == element[4]){
                         monteDescend.descendMonte[element].forEach((champ)=>{
-                            let resultChampVa = returnChampVa([champ], 1)
+                            let resultChampVa = returnChampVa([champ], -1)
                             for (let i = 0; i < 3; i++){
                                 if (resultChampVa[i] != null){
                                     result[champ][i].push(resultChampVa[i])
@@ -305,6 +321,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
             }
             setPasFait(1)
         }
+        console.log("je suis passer la")
         setPionsSelectionnable(result)
         // setAction(5)
         setPeutLa(initPeutLa())
@@ -346,11 +363,19 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
 
     const SwitchChakra = () => {
         // TODO AFFICHE LA FENETRE DE SELCTION
-        console.log("TODO AFFICHE LA FENETRE DE SELCTION")
+        setModale(true)
         setPasFait(0)
         setPionsSelectionnable(initPionsSelectionnable())
         // setAction(7)
         setPeutLa(initPeutLa())
+    }
+
+    function selectLuiModale(pion){
+        const data = {
+            pion: pion
+        }
+        sendMessagePlateauJoueur("selectPionSC", data)
+        setModale(false)
     }
 
     function selectLui(champ, pion){
@@ -416,7 +441,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
     },[nombreAPlacer])
 
     useEffect(()=>{
-        if (moi.amoi){
+        if (moi.amoi && !fini){
             console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
             console.log(moi.actionChoisi)
             setPionsRestant(moi.pions_actions)
@@ -424,8 +449,9 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                 console.log("pas d'erreur ici")
             }
             const listePossible = [false, false, false, false, false, false, false, false]
+            setModale(false)
             // TODO rien ne saffiche car pas de champ actionChoisi pour le moment cote back
-            if (moi.pions_actions && moi.actionChoisi == -1){
+            if (moi.pions_actions && moi.actionChoisi == -1 && moi.actionsFaitesTour == 0){
                 if(moi.actionPossible.tripleDescente.possible){
                     listePossible[0] = true
                     setPasFait(0)
@@ -631,6 +657,17 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                 <PionNoir name="pion6" isPresent={true} /> */}
             </div>
         </div>
+        {modale && (<div className="fenetreChoixPion">
+            <div className="placementPion">
+                <PionChakra name={`pion0 ${moi.actionPossible.switchChakra.quoi[0] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[0]} callBack={()=>{selectLuiModale(0)}} numero={0}/>
+                <PionChakra name={`pion1 ${moi.actionPossible.switchChakra.quoi[1] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[1]} callBack={()=>{selectLuiModale(1)}} numero={1}/>
+                <PionChakra name={`pion2 ${moi.actionPossible.switchChakra.quoi[2] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[2]} callBack={()=>{selectLuiModale(2)}} numero={2}/>
+                <PionChakra name={`pion3 ${moi.actionPossible.switchChakra.quoi[3] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[3]} callBack={()=>{selectLuiModale(3)}} numero={3}/>
+                <PionChakra name={`pion4 ${moi.actionPossible.switchChakra.quoi[4] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[4]} callBack={()=>{selectLuiModale(4)}} numero={4}/>
+                <PionChakra name={`pion5 ${moi.actionPossible.switchChakra.quoi[5] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[5]} callBack={()=>{selectLuiModale(5)}} numero={5}/>
+                <PionChakra name={`pion6 ${moi.actionPossible.switchChakra.quoi[6] ? "border-blanc": ""}`} actif={moi.actionPossible.switchChakra.quoi[6]} callBack={()=>{selectLuiModale(6)}} numero={6}/>
+            </div>
+        </div>)}
     </div>
 
 }

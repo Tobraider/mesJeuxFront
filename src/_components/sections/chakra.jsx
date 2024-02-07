@@ -34,6 +34,11 @@ const Chakra = ({id}) => {
     const [meditationPossible, setMediationPossible] = useState(false)
     const [validePossible, setValidePossible] = useState(false)
     const [annulePossible, setAnnulePossible] = useState(false)
+    const [peutChoisirMedite, setPeutChoisirMedite] = useState([false, false, false, false, false, false, false])
+    const [fini, setFini] = useState(false)
+    const [modaleFini, setModaleFini] = useState(false)
+    const [maPlace, setMaPlace] = useState("")
+    const [resultat, setResultat] = useState([])
 
     const refChakra = useRef()
     const refFenetreJeu = useRef()
@@ -41,6 +46,35 @@ const Chakra = ({id}) => {
 
     function onReceiveGame(message){
         setChakra(message)
+        let peutyetre=false
+        if (message.pionsCentral && message.listJoueurs){
+            peutyetre = true
+        }
+        if (!peutyetre){
+            window.location.href = "/salon/"+id
+        }
+        setFini(message.fini)
+        // setFini(true)
+        if (message.fini){
+            setModaleFini(true)
+            for (let i = 0; i < message.resultat.length; i++){
+                if (message.resultat[i].username == user.username){
+                    if (i == 0){
+                        setMaPlace("1er")
+                    }
+                    if (i == 1){
+                        setMaPlace("2eme")
+                    }
+                    if (i == 2){
+                        setMaPlace("3eme")
+                    }
+                    if (i == 3){
+                        setMaPlace("4eme")
+                    }
+                }
+            }
+            setResultat(message.resultat)
+        }
         const listJoueurs = []
         message.listJoueurs.forEach(joueurList => {
             if(joueur){
@@ -240,6 +274,12 @@ const Chakra = ({id}) => {
     //     setPionSelect([false, false, false])
     // }
 
+    const medite = () => {
+        if (meditationPossible){
+            sendMessage(stompClient, user.token, "/ws/games/chakra/medite", "")
+        }
+    }
+
     const valideTour = () => {
         if(validePossible){
             sendMessage(stompClient, user.token, "/ws/games/chakra/valideTour", "")
@@ -250,6 +290,27 @@ const Chakra = ({id}) => {
         if (annulePossible){
             sendMessage(stompClient, user.token, "/ws/games/chakra/annuleTour", "")
         }
+    }
+
+    function voirPion(pion){
+        if (peutChoisirMedite[pion]){
+            const data = {
+                pion:pion
+            }
+            sendMessage(stompClient, user.token, "/ws/games/chakra/voirLui", data)
+        }
+    }
+
+    function afficheScore(){
+        setModaleFini(true)
+    }
+
+    function retourneSalon(){
+        window.location.href = "/salon/"+id
+    }
+
+    function retourGame() {
+        setModaleFini(false)
     }
 
     useEffect(()=>{
@@ -315,7 +376,7 @@ const Chakra = ({id}) => {
     },[joueur])
 
     useEffect(()=>{
-        if (moi && chakra){
+        if (moi && chakra && !fini){
             console.log("ouais la")
             console.log(moi.amoi)
             console.log(moi.actionsFaitesTour)
@@ -325,6 +386,7 @@ const Chakra = ({id}) => {
                 setValidePossible(false)
                 setAnnulePossible(false)
                 setMediationPossible(true)
+                setPeutChoisirMedite([false, false, false, false, false, false, false])
                 // pour les pions du milieu A AJOUTER au moment de selection des pions faut pas de doublon
                 const tableau = [[false, false, false], [false, false, false], [false, false, false]]
                 chakra.pionsCentral.forEach((ligne, indexLigne)=>{
@@ -339,8 +401,26 @@ const Chakra = ({id}) => {
                 console.log("JE PASSE LAAAAAAAA")
                 console.log(tableau)
                 setPeutPrendre(tableau)
+                // pas sur de ces lignes
+                setLigneSelect([false, false, false])
+                setPionSelect([false, false, false])
                 // TODO faire les checks et mettre les variable pour savoir quoi jouer
                 // TODO faire une variable avec le nb de fois qu'on a un meme pions, check si sur chaque ligne on peut prendre quoi et afficher si possible de prendre au moi un
+            }else if (moi.medite){
+                setValidePossible(false)
+                setAnnulePossible(true)
+                setNombreAPlacer(0)
+                setPeutPrendre([[false, false, false], [false, false, false], [false, false, false]])
+                setLigneSelect([false, false, false])
+                setPionSelect([false, false, false])
+                setMediationPossible(false)
+                const tableau = [false, false, false, false, false, false, false]
+                for(let i = 0; i < 7; i++){
+                    if (moi.pionsVu[i] == 0){
+                        tableau[i] = true
+                    }
+                }
+                setPeutChoisirMedite(tableau)
             }else if (moi.attenteValide){
                 setValidePossible(true)
                 setAnnulePossible(true)
@@ -349,6 +429,7 @@ const Chakra = ({id}) => {
                 setLigneSelect([false, false, false])
                 setPionSelect([false, false, false])
                 setMediationPossible(false)
+                setPeutChoisirMedite([false, false, false, false, false, false, false])
             }else if (moi.actionsFaitesTour){
                 setValidePossible(false)
                 setAnnulePossible(true)
@@ -357,6 +438,7 @@ const Chakra = ({id}) => {
                 setPionSelect([false, false, false])
                 setNombreAPlacer(0)
                 setMediationPossible(false)
+                setPeutChoisirMedite([false, false, false, false, false, false, false])
             }else{
                 setValidePossible(false)
                 setAnnulePossible(false)
@@ -365,7 +447,17 @@ const Chakra = ({id}) => {
                 setPionSelect([false, false, false])
                 setNombreAPlacer(0)
                 setMediationPossible(false)
+                setPeutChoisirMedite([false, false, false, false, false, false, false])
             }
+        }else if(fini){
+            setValidePossible(false)
+            setAnnulePossible(false)
+            setPeutPrendre([[false, false, false], [false, false, false], [false, false, false]])
+            setLigneSelect([false, false, false])
+            setPionSelect([false, false, false])
+            setNombreAPlacer(0)
+            setMediationPossible(false)
+            setPeutChoisirMedite([false, false, false, false, false, false, false])
         }
     },[moi, chakra])
 
@@ -385,9 +477,9 @@ const Chakra = ({id}) => {
                         
                     }else{
                         if (joueurList.amoi){
-                            return <div className="selectJoueur unselect jaune" onClick={()=>changeJoueur(joueurList.username)}>{joueurList.username}</div>
+                            return <div className="selectJoueur unselect jaune" onClick={()=>{if(!modaleFini){changeJoueur(joueurList.username)}}}>{joueurList.username}</div>
                         }else{
-                            return <div className="selectJoueur unselect blanc" onClick={()=>changeJoueur(joueurList.username)}>{joueurList.username}</div>
+                            return <div className="selectJoueur unselect blanc" onClick={()=>{if(!modaleFini){changeJoueur(joueurList.username)}}}>{joueurList.username}</div>
                         }
                     }
                 })}
@@ -417,13 +509,13 @@ const Chakra = ({id}) => {
                         <img src="/img/chakra/plateauCentral.png" alt="imagePlateauCentrale" />
                     </div>
                     <div className="pionsPlateau">
-                        <PionCentral name="pion1" numero={moi.pionsVu[0]}/>
-                        <PionCentral name="pion2" numero={moi.pionsVu[1]}/>
-                        <PionCentral name="pion3" numero={moi.pionsVu[2]}/>
-                        <PionCentral name="pion4" numero={moi.pionsVu[3]}/>
-                        <PionCentral name="pion5" numero={moi.pionsVu[4]}/>
-                        <PionCentral name="pion6" numero={moi.pionsVu[5]}/>
-                        <PionCentral name="pion7" numero={moi.pionsVu[6]}/>
+                        <PionCentral name="pion1" actif={peutChoisirMedite[0]} numero={moi.pionsVu[0]} callBack={()=>{voirPion(0)}}/>
+                        <PionCentral name="pion2" actif={peutChoisirMedite[1]} numero={moi.pionsVu[1]} callBack={()=>{voirPion(1)}}/>
+                        <PionCentral name="pion3" actif={peutChoisirMedite[2]} numero={moi.pionsVu[2]} callBack={()=>{voirPion(2)}}/>
+                        <PionCentral name="pion4" actif={peutChoisirMedite[3]} numero={moi.pionsVu[3]} callBack={()=>{voirPion(3)}}/>
+                        <PionCentral name="pion5" actif={peutChoisirMedite[4]} numero={moi.pionsVu[4]} callBack={()=>{voirPion(4)}}/>
+                        <PionCentral name="pion6" actif={peutChoisirMedite[5]} numero={moi.pionsVu[5]} callBack={()=>{voirPion(5)}}/>
+                        <PionCentral name="pion7" actif={peutChoisirMedite[6]} numero={moi.pionsVu[6]} callBack={()=>{voirPion(6)}}/>
                     </div>
                     <div className='pionsChakra'>
                         <div className={`ligne ligne1 ${peutPrendre[0].includes(true) && !ligneSelect[0] ? "border-noir" : "" } ${peutPrendre[0].includes(true) && !ligneSelect[0] && isHovered[0] ? "border-jaune" : "" }`} onClick={() => selectMe(0)} onMouseOver={()=>setIsHovered([true, false, false])} onMouseOut={()=>setIsHovered([false, false, false])}>
@@ -442,14 +534,33 @@ const Chakra = ({id}) => {
                             <PionChakra name={`pion3 ${peutPrendre[2][2] && ligneSelect[2] ? "border-noir" : ""}`} numero={chakra.pionsCentral[2][2]} actif={(peutPrendre[2][2] && ligneSelect[2])} selectionned={pionSelect[2]} callBack={()=>selectLui(2, 2)}/>
                         </div>
                     </div>
-                    <div className="divButton">
-                        <button className={`${meditationPossible ? "activate" : "deactivate"}`}>Mediter</button>
+                    {!fini && (<div className="divButton">
+                        <button className={`${meditationPossible ? "activate" : "deactivate"}`} onClick={medite}>Mediter</button>
                         <button className={`${validePossible ? "activate" : "deactivate"}`} onClick={valideTour}>Valider</button>
                         <button className={`${annulePossible ? "activate" : "deactivate"}`} onClick={annuleTour}>Annuler</button>
-                    </div>
+                    </div>)}
+                    {fini && (<div className="divButton">
+                        <button className={`activate`} onClick={afficheScore}>Score</button>
+                        <button className={`activate`} onClick={retourneSalon}>Salon</button>
+                    </div>)}
                 </div>)}
-                {joueur!="plateauCentral" && (<PlateauJoueur moi={joueur} name={`${TPJ} adroite plateau3`} pionPlacement={pionSelect.includes(true)} callBackPlacement={(ici)=>{placeJetonLa(ici)}} nombreAPlacer={nombreAPlacer} sendMessagePlateauJoueur={(lien, data)=>{sendMessage(stompClient, user.token, "/ws/games/chakra/"+lien, data)}}/>)}
+                {joueur!="plateauCentral" && (<PlateauJoueur moi={joueur} name={`${TPJ} adroite plateau3`} pionPlacement={pionSelect.includes(true)} callBackPlacement={(ici)=>{placeJetonLa(ici)}} nombreAPlacer={nombreAPlacer} sendMessagePlateauJoueur={(lien, data)=>{sendMessage(stompClient, user.token, "/ws/games/chakra/"+lien, data)}} fini={fini}/>)}
             </div>
+            {modaleFini && (<div className="modaleFini">
+                <div className="titre"><p>Partie Terminée</p></div>
+                <div className="etat"><p>{maPlace}</p></div>
+                <div className="place">
+                    {resultat.length >= 1 && (<div className="un">1er : {resultat[0].username} - {resultat[0].score}</div>)}
+                    {resultat.length >= 2 && (<div className="deux">2eme : {resultat[1].username} - {resultat[1].score}</div>)}
+                    {resultat.length >= 3 && (<div className="trois">3eme : {resultat[2].username} - {resultat[2].score}</div>)}
+                    {resultat.length >= 4 && (<div className="quatre">4eme : {resultat[3].username} - {resultat[3].score}</div>)}
+                </div>
+                <div className="phrase"></div>
+                <div className="buttons">
+                    <button className="retourGame" onClick={retourGame}>Fermer</button>
+                    <button className="retourneSalon" onClick={retourneSalon}>Salon</button>
+                </div>
+            </div>)}
         </div>)}
     </div>
 
