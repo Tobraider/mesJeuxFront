@@ -30,10 +30,12 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
     function callBackPionAction(action){
         if(peutFaireAction[action]){
             sendMessagePlateauJoueur("choixAction", {action:action})
+            setPionChoisi([])
         }
     }
 
     function returnChampVa(qui, pas){
+        console.log("je passe la ???")
         let c = 0;
         let sens = 0
         let j = qui[0]
@@ -48,14 +50,23 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         console.log(j)
         console.log(moi.plateauJoueur.champsLock.length)
         while (c != 1 && pasFait != pas){
-            if (moi.plateauJoueur.champsLock.length == j){
+            if (moi.plateauJoueur.champsLock.length == j && sens == 1){
                 c = 1
             }
-            else{
+            if (sens == 1){
                 if (!moi.plateauJoueur.champsLock[j]){
                     pasFait += sens
                 }
-            }
+            }else if (sens == -1){
+                if (j-2 >= 0){
+                    if (!moi.plateauJoueur.champsLock[j-2]){
+                        pasFait += sens
+                        console.log("c'est bon pour les pas ?")
+                    }
+                }else{
+                    console.log("BIIIIIIIIIIIIIIG ERRRRRRRRRRRRRROOOOOOOOOOOOOOOOOOOOOOOOOOOORRRRRRRRRR")
+                }
+            } 
             j += sens
         }
         if (qui.length == 1){
@@ -92,6 +103,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
             return result
         }else{
             if (c != 1){
+                console.log("j'arrive bien a sortir ")
                 return j
             }else if (moi.plateauJoueur.champs[qui[0]][qui[1]] == 7 && c == 1){
                 return 8
@@ -170,6 +182,8 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         else if (moi.pionJouerDepart.length == 3){
             setPasFait(3)
         }
+        console.log("je fais les test la ici")
+        console.log(result)
         setPionsSelectionnable(result)
         // setAction(1)
         setPeutLa(initPeutLa())
@@ -270,9 +284,11 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
             })
             setPasFait(1)
         }
+        console.log(result)
+        console.log(pionChoisi)
         setPionsSelectionnable(result)
-            // setAction(4)
-            setPeutLa(initPeutLa())
+        // setAction(4)
+        setPeutLa(initPeutLa())
     }
 
     const MonteDescend = () => {
@@ -529,7 +545,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                     MonteOuDescend()
                 }else if (moi.actionChoisi == 7){
                     SwitchChakra()
-                }                
+                }
             }else{
                 setPionsSelectionnable(initPionsSelectionnable())
                 setPeutLa(initPeutLa())
@@ -640,7 +656,7 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                 </div>
             </div>
             <div className="pionsNoir">
-                <div className={`pionInit ${peutRentrer[0] && pionPlacement ? "border-noir" : ""} ${peutRentrer[0] && pionPlacement && isHovered[8] ? "border-jaune" : ""}`} onMouseOver={()=>setIsHovered([false, false, false, false, false, false, false, false, true])} onMouseOut={()=>setIsHovered([false, false, false, false, false, false, false, false, false])} onClick={()=>{if(pionPlacement && peutRentrer[1]){callBackPlacement(0)}}}/>
+                <div className={`pionInit ${peutRentrer[0] && pionPlacement ? "border-noir" : "hidden"} ${peutRentrer[0] && pionPlacement && isHovered[8] ? "border-jaune" : ""}`} onMouseOver={()=>setIsHovered([false, false, false, false, false, false, false, false, true])} onMouseOut={()=>setIsHovered([false, false, false, false, false, false, false, false, false])} onClick={()=>{if(pionPlacement && peutRentrer[0]){callBackPlacement(0)}}}/>
                 <PionNoir name={`pion0`} peutPlacer={!moi.plateauJoueur.pionsChamps[0] && pionPlacement && peutRentrer[1] && pionsRestant} isPresent={moi.plateauJoueur.pionsChamps[0]} callBack={()=>{if(!moi.plateauJoueur.pionsChamps[0] && pionPlacement && peutRentrer[1] && pionsRestant){callBackPlacement(1)}}} />
                 <PionNoir name={`pion1`} peutPlacer={!moi.plateauJoueur.pionsChamps[1] && pionPlacement && peutRentrer[2] && pionsRestant} isPresent={moi.plateauJoueur.pionsChamps[1]} callBack={()=>{if(!moi.plateauJoueur.pionsChamps[1] && pionPlacement && peutRentrer[2] && pionsRestant){callBackPlacement(2)}}} />
                 <PionNoir name={`pion2`} peutPlacer={!moi.plateauJoueur.pionsChamps[2] && pionPlacement && peutRentrer[3] && pionsRestant} isPresent={moi.plateauJoueur.pionsChamps[2]} callBack={()=>{if(!moi.plateauJoueur.pionsChamps[2] && pionPlacement && peutRentrer[3] && pionsRestant){callBackPlacement(3)}}} />

@@ -19,7 +19,7 @@ import { ViewTransitions } from 'astro:transitions';
 		<ViewTransitions />
 	</head>
 	<body>
-		<IsConnect client:load />
+		<IsConnect leToken="salon" client:load />
 		<Chakra id={params.id} client:load/>
 		<Fond anime={false} client:load>
     </body>

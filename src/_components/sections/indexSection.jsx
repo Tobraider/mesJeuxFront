@@ -1,7 +1,7 @@
 import "../../assets/styles/sections/indexSection.scss";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@nanostores/react";
-import userStored, {setDisconnect} from "../../assets/scripts/store/user";
+import userStored, {setDisconnect, setTokenUser} from "../../assets/scripts/store/user";
 import Fond from "../atoms/fond.jsx";
 import { connectWebSocket, sendMessage } from "../../assets/scripts/webSocket.js";
 
@@ -45,7 +45,7 @@ const IndexSection = () => {
         fetch(`http://localhost:8080/api/games/createSalon`, {
             method: 'GET', 
             headers: {
-                'Authorization': "Bearer "+user.token
+                'Authorization': "Bearer "+user.tokenUser
             },
         })
         .catch((error)=>{
@@ -76,6 +76,48 @@ const IndexSection = () => {
             }
         })
     }
+
+    useEffect(()=>{
+        if(user.connect){
+            console.log(user)
+            fetch(`http://localhost:8080/api/auth/`, {
+                method: 'GET', 
+                headers: {
+                    'Authorization': "Bearer "+user.tokenUser
+                },
+            })
+            .then(response => {
+                if(!response.ok){
+                    console.log(user)
+                    fetch(`http://localhost:8080/api/auth/tokenByTwoToken`, {
+                        method: 'POST', 
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                        }, 
+                        body: JSON.stringify({
+                            tokenUser: user.tokenUser,
+                            tokenSalon: user.tokenSalon
+                            // tokenSalon: "fijieighrj"
+                        })
+                    }).then(response => {
+                        if(!response.ok){
+                            setDisconnect()
+                            window.location.href = "/login"
+                            return ""
+                        }
+                        return response.json()
+                    }).then((data) => {
+                        if (data != ""){
+                            console.log(data)
+                            console.log(data["token"])
+                            setTokenUser(data["token"])
+                        }
+                    })
+                }
+            })
+        }
+    },[user])
 
 
     return <div className="index">

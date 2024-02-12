@@ -20,7 +20,7 @@ const Chakra = ({id}) => {
     const [chakra, setChakra] = useState(null)
     const [moi, setMoi] = useState(null)
     const [joueur, setJoueur] = useState(null)
-    const [other, setOther] = useState(null)
+    const [other, setOther] = useState([])
     const [TPJ, setTPJ] = useState(null) //Taille Plateau Joueur
     const [nFenetre, setNFenetre] = useState(null) //Nombre fenetre
     const [CTPC, setCTPC] = useState(false)
@@ -39,6 +39,7 @@ const Chakra = ({id}) => {
     const [modaleFini, setModaleFini] = useState(false)
     const [maPlace, setMaPlace] = useState("")
     const [resultat, setResultat] = useState([])
+    const [calculeOther, setCalculeOther] = useState(false)
 
     const refChakra = useRef()
     const refFenetreJeu = useRef()
@@ -76,33 +77,43 @@ const Chakra = ({id}) => {
             setResultat(message.resultat)
         }
         const listJoueurs = []
-        message.listJoueurs.forEach(joueurList => {
-            if(joueur){
-                if (joueurList.username != joueur.username){    
-                    listJoueurs.push(joueurList)
-                }else{
-                    if (joueurList.username != user.username){  // Pour le joueur sera mis a jour lors du recois du moi
-                        setJoueur(joueurList)
-                    }
-                }
-            }
-            else{
-                if (joueurList.username != user.username){    
-                    listJoueurs.push(joueurList)
-                }else{
-                    if (joueurList.username != user.username){  // Pour le joueur sera mis a jour lors du recois du moi
-                        setJoueur(joueurList)
-                    }
-                }
-            }
-        });
-        setOther(listJoueurs)
+        // message.listJoueurs.forEach(joueurList => {
+            // if(joueur){
+            //     if (joueurList.username != joueur.username){    
+            //         listJoueurs.push(joueurList)
+            //     }else{
+            //         if (joueurList.username != user.username){  // Pour le joueur sera mis a jour lors du recois du moi
+            //             setJoueur(joueurList)
+            //         }
+            //     }
+            // }
+            // else{
+            //     if (joueurList.username != user.username){    
+            //         listJoueurs.push(joueurList)
+            //     }else{
+            //         if (joueurList.username != user.username){  // Pour le joueur sera mis a jour lors du recois du moi
+            //             setJoueur(joueurList)
+            //         }
+            //     }
+            // }
+        // });
+        // setOther(listJoueurs)
+        // setOther(message.listJoueurs.slice())
+        setCalculeOther(true)
         console.log("a faire game")
     }
 
     function onReceiveJoueur(message){
+        if (message.decoToi){
+            window.location.href = "/salon/"+id
+        }
         setMoi(message)
-        setJoueur(message)
+        if (other.length > 0){
+            changeJoueur(message.username)
+        }else{
+            setJoueur(message)
+        }
+        // changeJoueur(message.username)
         console.log('a faire joueur')
     }
 
@@ -265,7 +276,7 @@ const Chakra = ({id}) => {
             }
         }
         // plusDaction()
-        sendMessage(stompClient, user.token, "/ws/games/chakra/placePions", data)
+        sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/placePions", data)
     }
 
     // function plusDaction(){
@@ -276,19 +287,19 @@ const Chakra = ({id}) => {
 
     const medite = () => {
         if (meditationPossible){
-            sendMessage(stompClient, user.token, "/ws/games/chakra/medite", "")
+            sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/medite", "")
         }
     }
 
     const valideTour = () => {
         if(validePossible){
-            sendMessage(stompClient, user.token, "/ws/games/chakra/valideTour", "")
+            sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/valideTour", "")
         }
     }
 
     const annuleTour = () => {
         if (annulePossible){
-            sendMessage(stompClient, user.token, "/ws/games/chakra/annuleTour", "")
+            sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/annuleTour", "")
         }
     }
 
@@ -297,7 +308,7 @@ const Chakra = ({id}) => {
             const data = {
                 pion:pion
             }
-            sendMessage(stompClient, user.token, "/ws/games/chakra/voirLui", data)
+            sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/voirLui", data)
         }
     }
 
@@ -306,24 +317,44 @@ const Chakra = ({id}) => {
     }
 
     function retourneSalon(){
-        window.location.href = "/salon/"+id
+        sendMessage(stompClient, user.tokenSalon, "/ws/games/salon/seRecoSalon", "")
     }
 
     function retourGame() {
         setModaleFini(false)
     }
 
+    function moiSpectateur(joueur){
+        joueur.amoi = false
+        joueur.actionPossible = {
+            "tripleDescente":{"possible":false,"pionNoir":false,"actions":null,"actionNoir":null},
+            "tripleUneDescente":{"possible":false,"possibilite":null},
+            "doubleEtUneDescente":{"possible":false,"unePuisDeuxDescente":null,"deuxPuisUneDescente":null},
+            "doubleMonte":{"possible":false,"actions":null},
+            "deuxUneMonte":{"possible":false,"possibilite":null},
+            "monteDescend":{"possible":false,"monteDescend":null,"descendMonte":null},
+            "monteOuDescend":{"possible":false,"pionNoir":false,"actions":null,"actionNoir":null},
+            "switchChakra":{"possible":false,"quoi":null}
+        }
+        joueur.attenteValide = false
+        joueur.actionsFaitesTour = 0
+        joueur.actionChoisi = -1
+        joueur.medite = false
+        joueur.pionsVu = [0,0,0,0,0,0,0]
+        return joueur
+    }
+
     useEffect(()=>{
-        if (user.token){
+        if (user.tokenSalon){
             console.log(stompClient)
             const connexion = async () => {
                 try {
-                    console.log("je pars avec l'utilisateur : "+ user.token)
-                    setStompClient(await connectWebSocket(user.token));
+                    console.log("je pars avec l'utilisateur : "+ user.tokenSalon)
+                    setStompClient(await connectWebSocket(user.tokenSalon));
                 } catch (error) {
                     console.error("Erreur lors de la connexion WebSocket :", error);
-                    // setDisconnect()
-                    // window.location.href = "/login"
+                    setDisconnect()
+                    window.location.href = "/login"
                 }
             }
             connexion(setStompClient)
@@ -336,9 +367,9 @@ const Chakra = ({id}) => {
     useEffect(()=>{
         if (stompClient){
             console.log("je passe la")
-            subscibreChannel(stompClient, user.token, "/ws/games/salon/"+id, onReceiveGame)
-            subscibreChannel(stompClient, user.token, "/ws/games/salon/"+id+"/"+user.username, onReceiveJoueur)
-            sendMessage(stompClient, user.token, "/ws/games/chakra/refresh", "test")
+            subscibreChannel(stompClient, user.tokenSalon, "/ws/games/salon/"+id+"/chakra", onReceiveGame)
+            subscibreChannel(stompClient, user.tokenSalon, "/ws/games/salon/"+id+"/"+user.username, onReceiveJoueur)
+            sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/refresh", "test")
         }
         // console.log(salon)
         changeTailleFond()
@@ -461,7 +492,50 @@ const Chakra = ({id}) => {
         }
     },[moi, chakra])
 
-    // useEffect(()=>{console.log(pionSelect)},[pionSelect])
+    useEffect(()=>{
+        console.log(other)
+        if (chakra && calculeOther){
+            console.log("je passe par la merde la !")
+            let removeLui = -1
+            let i = -1
+            for(i = 0; i < chakra.listJoueurs.length; i++){
+                if (joueur){
+                    if (chakra.listJoueurs[i].username == joueur.username){
+                        if (chakra.listJoueurs[i].username != user.username){
+                            setJoueur(chakra.listJoueurs[i])
+                        }
+                        removeLui = i
+                    }
+                }
+                else{
+                    if (chakra.listJoueurs[i].username == user.username){
+                        removeLui = i
+                    }
+                }
+            }
+            let newOther = chakra.listJoueurs.slice();
+            if (removeLui != -1){
+                newOther.splice(removeLui, 1)
+            }else{
+                console.log("je passe la au moins, c'est une bonne nouvelle")
+                setMoi(moiSpectateur(chakra.listJoueurs[0]))
+                setJoueur(chakra.listJoueurs[0])
+                newOther.splice(0, 1)
+            }
+            console.log(newOther)
+            setOther(newOther)
+            setCalculeOther(false)
+        }
+    },[calculeOther])
+
+    // useEffect(()=>{
+    //     console.log("je passe la pour faire mes test")
+    //     console.log(chakra)
+    //     console.log(moi)
+    //     console.log(other)
+    //     console.log(joueur)
+    //     console.log((chakra && moi && other && joueur))
+    // },[chakra, moi, other, joueur])
 
     return <div className="chakra" ref={refChakra}>
         {chakra && moi && other && joueur && (<div className={`game game${nFenetre}`} ref={refGame} style={{gridTemplateRows: `40px ${tailleUn}px ${tailleDeux}px`}}>
@@ -544,7 +618,7 @@ const Chakra = ({id}) => {
                         <button className={`activate`} onClick={retourneSalon}>Salon</button>
                     </div>)}
                 </div>)}
-                {joueur!="plateauCentral" && (<PlateauJoueur moi={joueur} name={`${TPJ} adroite plateau3`} pionPlacement={pionSelect.includes(true)} callBackPlacement={(ici)=>{placeJetonLa(ici)}} nombreAPlacer={nombreAPlacer} sendMessagePlateauJoueur={(lien, data)=>{sendMessage(stompClient, user.token, "/ws/games/chakra/"+lien, data)}} fini={fini}/>)}
+                {joueur!="plateauCentral" && (<PlateauJoueur moi={joueur} name={`${TPJ} adroite plateau3`} pionPlacement={pionSelect.includes(true)} callBackPlacement={(ici)=>{placeJetonLa(ici)}} nombreAPlacer={nombreAPlacer} sendMessagePlateauJoueur={(lien, data)=>{sendMessage(stompClient, user.tokenSalon, "/ws/games/chakra/"+lien, data)}} fini={fini}/>)}
             </div>
             {modaleFini && (<div className="modaleFini">
                 <div className="titre"><p>Partie Terminée</p></div>

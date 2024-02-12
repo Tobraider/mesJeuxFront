@@ -701,6 +701,10 @@
                         grid-template-columns: 20px;
                         grid-template-rows: 48px 34px 29px 34px 29px 34px 29px 34px 27px 34px 29px 34px 29px 34px;
 
+                        .hidden{
+                            display: none;
+                        }
+
                         img{
                             height: 100%;
                         }
@@ -1166,6 +1170,10 @@
 
                         img{
                             height: 100%;
+                        }
+
+                        .hidden{
+                            display: none;
                         }
 
                         // .border-jaune{

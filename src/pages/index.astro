@@ -17,7 +17,7 @@ import { ViewTransitions } from 'astro:transitions';
 		<ViewTransitions />
 	</head>
 	<body>
-		<IsConnect client:visible />
+		<IsConnect leToken="user" client:visible />
 		<IndexSection client:visible />
 		<Fond anime={false} client:load></Fond>
 	</body>

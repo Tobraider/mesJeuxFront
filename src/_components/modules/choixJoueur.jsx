@@ -47,15 +47,17 @@ const ChoixJoueur = ({position, defaultValue, callBack, chef}) => {
                     //     console.log(value)
                     // }
                     // return <option value={value} key={value}>{value}</option>
-                    if (salon.jeu.listJoueurJoue.indexOf(value) != -1){
-                        if (value === salon.jeu.listJoueurJoue[position]){
-                            console.log("je passe la enfin")
-                            console.log(value)
-                            console.log(salon.jeu.listJoueurJoue[position])
-                            return <option selected value={value} key={value}>{value}</option>
+                    if (salon.connect.includes(value)){
+                        if (salon.jeu.listJoueurJoue.indexOf(value) != -1){
+                            if (value === salon.jeu.listJoueurJoue[position]){
+                                console.log("je passe la enfin")
+                                console.log(value)
+                                console.log(salon.jeu.listJoueurJoue[position])
+                                return <option selected value={value} key={value}>{value}</option>
+                            }
+                        }else{
+                            return value !== "" ? <option value={value} key={value}>{value}</option> : ""
                         }
-                    }else{
-                        return value !== "" ? <option value={value} key={value}>{value}</option> : ""
                     }
                 })
             }

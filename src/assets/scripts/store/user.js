@@ -2,7 +2,8 @@ import { action, map } from 'nanostores';
 
 const UserDefault = {
     connect: false,
-    token:"",
+    tokenUser:"",
+    tokenSalon:"",
     username: "",
     chakra_profile: {}
 }
@@ -14,7 +15,8 @@ export const restaured = () => {
     if (userLocal !== "undefined" && userLocal){
         userLocal = JSON.parse(userLocal)
         userStored.setKey("connect", true)
-        userStored.setKey("token", userLocal.token)
+        userStored.setKey("tokenUser", userLocal.tokenUser)
+        userStored.setKey("tokenSalon", userLocal.tokenSalon)
         userStored.setKey("username", userLocal.username)
         userStored.setKey("chakra_profile", userLocal.chakra_profile)
     }
@@ -28,18 +30,28 @@ export const isConnected = () => {
 
 export const setConnect = (data) => {
     userStored.setKey("connect", true)
-    userStored.setKey("token", data["token"])
+    userStored.setKey("tokenUser", data["token"])
+    userStored.setKey("tokenSalon", "")
     userStored.setKey("username", data["username"])
     userStored.setKey("chakra_profile", data["chakra_profile"])
     console.log(userStored)
     const userLocal = JSON.stringify(userStored.value);
     localStorage.setItem("userMyGamme", userLocal)
+    console.log(userLocal)
     console.log(localStorage.getItem("userMyGamme"))
 }
 
-export const setToken = (token) => {
-    userStored.setKey("token", token)
+export const setTokenSalon = (token) => {
+    userStored.setKey("tokenSalon", token)
     const userLocal = JSON.stringify(userStored.value);
+    console.log(userLocal)
+    localStorage.setItem("userMyGamme", userLocal)
+}
+
+export const setTokenUser = (token) => {
+    userStored.setKey("tokenUser", token)
+    const userLocal = JSON.stringify(userStored.value);
+    console.log(userLocal)
     localStorage.setItem("userMyGamme", userLocal)
 }
 

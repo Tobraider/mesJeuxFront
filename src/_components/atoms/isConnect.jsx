@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useStore } from "@nanostores/react";
 import userStored, {restaured, isConnected, setDisconnect} from "../../assets/scripts/store/user";
 
-const IsConnect = () =>{
+const IsConnect = ({leToken}) =>{
 
     const user = useStore(userStored)
     
@@ -23,13 +23,37 @@ const IsConnect = () =>{
 
     const logout = () => {
         console.log("merdeDeux")
-        setDisconnect()
         console.log("localStorage.getItem('userMyGamme')")
         console.log(localStorage.getItem("userMyGamme"))
         console.log("sa mere")
         console.log(user)
         console.log("sa mere la")
-        window.location.href ="/login"
+        console.log(leToken)
+        let token = ""
+        if (leToken == "salon"){
+            console.log("je passe la")
+            token = user.tokenSalon
+        }else if (leToken == "user"){
+            token = user.tokenUser
+            console.log("je passe la &")
+        }
+        console.log(token)
+        fetch(`http://localhost:8080/api/auth/disconnect`, {
+            method: 'POST', 
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer "+token
+            }, 
+            body: JSON.stringify({
+                username: user.username,
+                token: token
+                // tokenSalon: "fijieighrj"
+            })
+        }).then(response => {
+            setDisconnect()
+            window.location.href ="/login"
+        })
     }
 
     const acceuil = () => {

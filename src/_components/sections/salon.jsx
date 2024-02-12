@@ -7,7 +7,7 @@ import ChoixChiffre from "../modules/choixChiffre.jsx";
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from "@nanostores/react";
 
-import userStored, {setDisconnect, setToken} from "../../assets/scripts/store/user.js";
+import userStored, {setDisconnect, setTokenSalon, setTokenUser} from "../../assets/scripts/store/user.js";
 import salonStored, {setupSalon} from "../../assets/scripts/store/salon.js";
 
 import { connectWebSocket, sendMessage, subscibreChannel } from "../../assets/scripts/webSocket.js"
@@ -38,7 +38,7 @@ const Salon = ({id}) => {
     }
 
     function start(){
-        sendMessage(stompClient, user.token, "/ws/games/salon/start", "")
+        sendMessage(stompClient, user.tokenSalon, "/ws/games/salon/start", "")
     }
 
     function changeJoueurJoue(data, position){
@@ -51,7 +51,7 @@ const Salon = ({id}) => {
         }
         console.log("la cest le message")
         console.log(dataMessage)
-        sendMessage(stompClient, user.token, "/ws/games/salon/changeJoueurJoue", dataMessage)
+        sendMessage(stompClient, user.tokenSalon, "/ws/games/salon/changeJoueurJoue", dataMessage)
     }
 
     function changeNombreJoueur(nombre){
@@ -59,7 +59,7 @@ const Salon = ({id}) => {
         const dataMessage = {
             nombreJoueur: nombre
         }
-        sendMessage(stompClient, user.token, "/ws/games/salon/changeNombreJoueurs", dataMessage)
+        sendMessage(stompClient, user.tokenSalon, "/ws/games/salon/changeNombreJoueurs", dataMessage)
     }
 
     function changeTailleFond(){
@@ -72,17 +72,40 @@ const Salon = ({id}) => {
     }
 
     useEffect(()=>{
-        if (user.token && firstTime){
+        if (user.tokenUser && firstTime){
             setFirstTime(false);
             console.log(stompClient)
             const connexion = async () => {
                 try {
-                    console.log("je pars avec l'utilisateur : "+ user.token)
-                    setStompClient(await connectWebSocket(user.token));
+                    console.log("je pars avec l'utilisateur : "+ user.tokenUser)
+                    setStompClient(await connectWebSocket(user.tokenUser));
                 } catch (error) {
                     console.error("Erreur lors de la connexion WebSocket :", error);
-                    // setDisconnect()
-                    // window.location.href = "/login"
+                    setFirstTime(true)
+                    fetch(`http://localhost:8080/api/auth/tokenByTwoToken`, {
+                        method: 'POST', 
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                        }, 
+                        body: JSON.stringify({
+                            tokenUser: user.tokenUser,
+                            tokenSalon: user.tokenSalon
+                            // tokenSalon: "fijieighrj"
+                        })
+                    }).then(response => {
+                        if(!response.ok){
+                            window.location.href = "/login"
+                            return ""
+                        }
+                        return response.json()
+                    }).then((data) => {
+                        if (data != ""){
+                            console.log(data)
+                            console.log(data["token"])
+                            setTokenUser(data["token"])
+                        }
+                    })
                 }
             }
             connexion(setStompClient)
@@ -95,13 +118,14 @@ const Salon = ({id}) => {
     useEffect(()=>{
         if (stompClient){
             console.log("je passe la")
-            subscibreChannel(stompClient, user.token, "/ws/games/salon/"+id, onReceive)
-            sendMessage(stompClient, user.token, "/ws/games/salon/refresh", "test")
+            subscibreChannel(stompClient, user.tokenUser, "/ws/games/salon/"+id, onReceive)
+            sendMessage(stompClient, user.tokenUser, "/ws/games/salon/refresh", "test")
             fetch(`http://localhost:8080/api/auth/tokenSalon`, {
                 method: 'POST', 
                 headers: {
                     'Accept': 'application/json',
                     'Content-Type': 'application/json',
+                    'Authorization': "Bearer "+user.tokenUser
                 }, 
                 body: JSON.stringify({
                     username: user.username,
@@ -112,7 +136,7 @@ const Salon = ({id}) => {
             }).then((data) => {
                 console.log(data)
                 console.log(data["token"])
-                setToken(data["token"])
+                setTokenSalon(data["token"])
             })
         }
         console.log(salon)
@@ -161,7 +185,7 @@ const Salon = ({id}) => {
                 </div>
                 <div className="imageJeu">
                     <img src={salon.jeu.image} alt="image de la boite du jeu" />
-                    <button class={`${lance ? "activate":"deactivate"}`} onClick={start}>Commencer</button>
+                    <button className={`${lance ? "activate":"deactivate"}`} onClick={start}>Commencer</button>
                 </div>
                 <div>
                     <h2 className="soustitre">{salon.jeu.listJoueurJoue.map((item)=>{console.log(item)})}</h2>
@@ -180,9 +204,9 @@ const Salon = ({id}) => {
                     {  salon.listJoueur.map((value, i) => {
                         if (!salon.jeu.listJoueurJoue.includes(value)){
                             if (value == salon.chefGroupe){
-                                return <p className="joueur jaune">{value}</p>
+                                return <p className={`joueur jaune ${salon.connect.includes(value) ? "connect" : "connected"}`}>{value}</p>
                             }
-                            return <p className="joueur">{value}</p>
+                            return <p className={`joueur ${salon.connect.includes(value) ? "connect" : "connected"}`}>{value}</p>
                         }
                     })}
                 </div>

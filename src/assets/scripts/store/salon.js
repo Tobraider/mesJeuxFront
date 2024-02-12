@@ -3,7 +3,8 @@ import { action, deepMap } from 'nanostores';
 const defaultSalon = {
     id:"",
     listJoueur:[],
-    // listJoueurJoue:[],
+    connect:[],
+    connected:[],
     jeu:{},
     chefGroupe:""
 }
@@ -13,6 +14,8 @@ let salonStored = deepMap(defaultSalon)
 const setupSalon = (data) => {
     salonStored.setKey("id", data.id)
     salonStored.setKey("listJoueur", data.listeJoueur)
+    salonStored.setKey("connect", data.connect)
+    salonStored.setKey("connected", data.connected)
     salonStored.setKey("jeu", data.jeu)
     salonStored.setKey("chefGroupe", data.chefUsername)
 }

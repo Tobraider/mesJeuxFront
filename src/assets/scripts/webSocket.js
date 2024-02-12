@@ -1,6 +1,8 @@
 import SockJS from 'sockjs-client/dist/sockjs';
 import Stomp from 'stompjs';
 
+let connect = false;
+
 const connectWebSocket = (token) => {
     return new Promise((resolve, reject) => {
         const headers = {
@@ -11,8 +13,14 @@ const connectWebSocket = (token) => {
 
         stompClient.connect(headers, (frame)=>{
             resolve(stompClient);
+            connect = true;
         },(erreur) => {
+            console.log(connect)
             console.error('Erreur de connexion WebSocket :', erreur);
+            if (connect){
+                console.log("A REMETRE UNE FOIS TOUT PATCH")
+                // window.location.href = "/"
+            }
             reject(erreur);
             // amaner a la page de connexion ?
         });
