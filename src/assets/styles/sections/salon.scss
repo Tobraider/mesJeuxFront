@@ -39,12 +39,50 @@
                 grid-template-rows: 55px 400px minmax(100px, 400px) minmax(100px, 400px) 55px;
             }
 
+            .flecheGauche{
+                filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(63deg) brightness(101%) contrast(101%);
+                svg{
+                    transform: rotate(90deg);
+                    transform-origin: 24px 24px;
+                }
+                @media (min-width: 915px) {
+                    grid-column: 1;
+                    grid-row: 1;
+                }
+                @media (max-width: 915px){
+                    svg{
+                        margin-right: 256px;
+                    }
+                    grid-column: 1;
+                    grid-row: 1;
+                }
+            }
+
             h2{
                 @media (min-width: 915px) {
                     grid-column: 1/4;
                     grid-row: 1;
                 }
                 @media (max-width: 915px){
+                    grid-column: 1;
+                    grid-row: 1;
+                }
+            }
+
+            .flecheDroite{
+                filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(63deg) brightness(101%) contrast(101%);
+                svg{
+                    transform: rotate(-90deg);
+                    transform-origin: 24px 24px;
+                }
+                @media (min-width: 915px) {
+                    grid-column: 3;
+                    grid-row: 1;
+                }
+                @media (max-width: 915px){
+                    svg{
+                        margin-left: 256px;
+                    }
                     grid-column: 1;
                     grid-row: 1;
                 }

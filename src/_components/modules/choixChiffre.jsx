@@ -16,7 +16,7 @@ const ChoixChiffre = ({name, minimum, maximum, defaultValue, callBack, chef}) =>
             newNombres.push(i);
         }
         setNombres(newNombres)
-    }, [])
+    }, [maximum, minimum])
 
     return <div className={`choixChiffre ${name}`}>
         {/* {salon.id && (<div><h2>{joueurPossible}</h2></div>)} */}

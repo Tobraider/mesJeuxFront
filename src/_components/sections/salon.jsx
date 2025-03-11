@@ -71,6 +71,13 @@ const Salon = ({id}) => {
         console.log(component.offsetHeight)
     }
 
+    function changeJeu(index){
+        const dataMessage = {
+            ajoutIndex: index
+        }
+        sendMessage(stompClient, user.tokenSalon, "/ws/games/salon/changeJeu", dataMessage)
+    }
+
     useEffect(()=>{
         if (user.tokenUser && firstTime){
             setFirstTime(false);
@@ -179,7 +186,17 @@ const Salon = ({id}) => {
                 <h2 className="soustitre">{id}</h2>
             </div>
             {salon.id && (<div className="params">
+                <div className="flecheGauche">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" onClick={()=>{changeJeu(-1)}}>
+                        <path d="M24 29L13.8 18.8L14.6 18L24 27.4L33.4001 18L34.2001 18.8L24 29Z" fill="#1D1D1D"/>
+                    </svg>
+                </div>
                 <h2>{salon.jeu.name}</h2>
+                <div className="flecheDroite">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" onClick={()=>{changeJeu(1)}}>
+                        <path d="M24 29L13.8 18.8L14.6 18L24 27.4L33.4001 18L34.2001 18.8L24 29Z" fill="#1D1D1D"/>
+                    </svg>
+                </div>
                 <div className="joueurJoue">
                     {  salon.jeu.listJoueurJoue.map((item, i) => {
                         return <ChoixJoueur position={i} defaultValue={item} callBack={changeJoueurJoue} chef={chef} />
