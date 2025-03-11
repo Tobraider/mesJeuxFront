@@ -8,6 +8,7 @@ const connectWebSocket = (token) => {
         const headers = {
             Authorization: `Bearer ${token}`
         };
+        // const socket = new SockJS("http://25.59.231.225:8080/ws/connect")
         const socket = new SockJS("http://localhost:8080/ws/connect")
         const stompClient = Stomp.over(socket)
 

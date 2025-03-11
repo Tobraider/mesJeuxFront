@@ -82,6 +82,7 @@ const Salon = ({id}) => {
                 } catch (error) {
                     console.error("Erreur lors de la connexion WebSocket :", error);
                     setFirstTime(true)
+                    // fetch(`http://25.59.231.225:8080/api/auth/tokenByTwoToken`, {
                     fetch(`http://localhost:8080/api/auth/tokenByTwoToken`, {
                         method: 'POST', 
                         headers: {
@@ -120,6 +121,7 @@ const Salon = ({id}) => {
             console.log("je passe la")
             subscibreChannel(stompClient, user.tokenUser, "/ws/games/salon/"+id, onReceive)
             sendMessage(stompClient, user.tokenUser, "/ws/games/salon/refresh", "test")
+            // fetch(`http://25.59.231.225:8080/api/auth/tokenSalon`, {
             fetch(`http://localhost:8080/api/auth/tokenSalon`, {
                 method: 'POST', 
                 headers: {

@@ -39,6 +39,7 @@ const IsConnect = ({leToken}) =>{
         }
         console.log(token)
         fetch(`http://localhost:8080/api/auth/disconnect`, {
+        // fetch(`http://25.59.231.225:8080/api/auth/disconnect`, {
             method: 'POST', 
             headers: {
                 'Accept': 'application/json',

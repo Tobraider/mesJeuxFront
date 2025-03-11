@@ -429,30 +429,32 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         console.log("je passe la")
         let cb = 0
         const listePeutRentrer = [false, false, false, false, false, false, false, false]
-        for(let i = 0; i < 8; i++){
-            let cbon = true
-            if (i > 0){
-                if (moi.plateauJoueur.pionsChamps[i - 1]){
-                    cbon = false
-                }
-            }
-            if (cbon){
-                cb = 0
-                for(let j = 0; j < 3; j++){
-                    if (moi.plateauJoueur.champs[i][j] == null){
-                        cb += 1
-                        console.log("je passe la aussi")
+        if(moi.amoi){
+            for(let i = 0; i < 8; i++){
+                let cbon = true
+                if (i > 0){
+                    if (moi.plateauJoueur.pionsChamps[i - 1]){
+                        cbon = false
                     }
                 }
-                console.log(cb)
-                console.log(nombreAPlacer)
-                if (cb >= nombreAPlacer){
-                    console.log("je passe la aussi donc ca change nan")
-                    listePeutRentrer[i] = true
+                if (cbon){
+                    cb = 0
+                    for(let j = 0; j < 3; j++){
+                        if (moi.plateauJoueur.champs[i][j] == null){
+                            cb += 1
+                            console.log("je passe la aussi")
+                        }
+                    }
+                    console.log(cb)
+                    console.log(nombreAPlacer)
+                    if (cb >= nombreAPlacer){
+                        console.log("je passe la aussi donc ca change nan")
+                        listePeutRentrer[i] = true
+                    }
                 }
             }
+            console.log(listePeutRentrer)
         }
-        console.log(listePeutRentrer)
         setPeutRentrer(listePeutRentrer)
     },[nombreAPlacer])
 
@@ -560,11 +562,13 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
         }
     },[moi])
 
+    // TODO erreur si appuie sur 3eme colonne pion chakra quand pas a moi
+
     return <div className={`plateauJoueur ${name}`}>
-        <Plateau name={moi.username} numero={moi.plateauJoueur.color} />
-        {/* <Plateau name={moi.username} numero={2} /> */}
-        <div className={`surimage plateau${moi.plateauJoueur.color}`}>
-        {/* <div className={`surimage plateau${2}`}> */}
+        {/* <Plateau name={moi.username} numero={moi.plateauJoueur.color} /> */}
+        <Plateau name={moi.username} numero={0} />
+        {/* <div className={`surimage plateau${moi.plateauJoueur.color}`}> */}
+        <div className={`surimage plateau${0}`}>
             <div className="choixAction">
                 <div className="choix un">
                     <PionNoir name="pionnoir" isPresent={moi.plateauJoueur.actions[0]} peutPlacer={peutFaireAction[0]} callBack={()=>{callBackPionAction(0)}} />
@@ -590,6 +594,13 @@ const PlateauJoueur = ({moi, name, pionPlacement, callBackPlacement, nombreAPlac
                 <div className="choix huit">
                     <PionNoir name="pionnoir" isPresent={moi.plateauJoueur.actions[7]} peutPlacer={peutFaireAction[7]} callBack={()=>{callBackPionAction(7)}} />
                 </div>
+            </div>
+            <div className={`pionNoirRestant`}>
+                <PionNoir name={`pion0 ${moi.pions_actions < 1 ? "hidden" : ""}`} isPresent={true} peutPlacer={false}/>
+                <PionNoir name={`pion1 ${moi.pions_actions < 2 ? "hidden" : ""}`} isPresent={true} peutPlacer={false}/>
+                <PionNoir name={`pion2 ${moi.pions_actions < 3 ? "hidden" : ""}`} isPresent={true} peutPlacer={false}/>
+                <PionNoir name={`pion3 ${moi.pions_actions < 4 ? "hidden" : ""}`} isPresent={true} peutPlacer={false}/>
+                <PionNoir name={`pion4 ${moi.pions_actions < 5 ? "hidden" : ""}`} isPresent={true} peutPlacer={false}/>
             </div>
             <div className="pionsVu">
                 <PionVu name="pion0" numero={0} isOK={moi.pionsVu[0]}/>

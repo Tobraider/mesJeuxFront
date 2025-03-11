@@ -42,6 +42,7 @@ const IndexSection = () => {
 
     function createSalon(e){
         e.preventDefault();
+        // fetch(`http://25.59.231.225:8080/api/games/createSalon`, {
         fetch(`http://localhost:8080/api/games/createSalon`, {
             method: 'GET', 
             headers: {
@@ -80,6 +81,7 @@ const IndexSection = () => {
     useEffect(()=>{
         if(user.connect){
             console.log(user)
+            // fetch(`http://25.59.231.225:8080/api/auth/`, {
             fetch(`http://localhost:8080/api/auth/`, {
                 method: 'GET', 
                 headers: {
@@ -89,6 +91,7 @@ const IndexSection = () => {
             .then(response => {
                 if(!response.ok){
                     console.log(user)
+                    // fetch(`http://25.59.231.225:8080/api/auth/tokenByTwoToken`, {
                     fetch(`http://localhost:8080/api/auth/tokenByTwoToken`, {
                         method: 'POST', 
                         headers: {

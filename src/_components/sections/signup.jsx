@@ -34,6 +34,7 @@ const Signup = ({location}) =>{
     const signup = (e) => {
         setSubmit(true)
         e.preventDefault();
+        // fetch(`http://25.59.231.225:8080/api/auth/signup`, {
         fetch(`http://localhost:8080/api/auth/signup`, {
             method: 'POST', 
             headers: {

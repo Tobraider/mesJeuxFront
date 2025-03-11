@@ -33,6 +33,7 @@ const Login = () =>{
         e.preventDefault();
         console.log(username)
         console.log(password)
+        // fetch(`http://25.59.231.225:8080/api/auth/login`, {
         fetch(`http://localhost:8080/api/auth/login`, {
             method: 'POST', 
             headers: {
